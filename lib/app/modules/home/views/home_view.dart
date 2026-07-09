@@ -23,37 +23,7 @@ class HomeView extends GetView<HomeController> {
             return dashboardState();
           }
         }),
-        bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-        decoration: BoxDecoration(
-          color: Colors.grey[200],
-          border: Border(top: BorderSide(color: Colors.grey)),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            navButton(
-              icon: Icons.home,
-              label: "Home",
-              onPressed: () {},
-            ),
-            navButton(
-              icon: Icons.folder, 
-              label: "Subjects", 
-              onPressed: () => controller.subject()),
-            navButton(
-              icon: Icons.calendar_today,
-              label: "Calendar",
-              onPressed: () => controller.home(),
-            ),
-            navButton(
-              icon: Icons.person,
-              label: "Profile",
-              onPressed: () => controller.subject(),
-            ),
-          ],
-        ),
-      ),
+      
       floatingActionButton: Obx(() {
         if (controller.subjectController.ListSubject.isEmpty) {
           return SizedBox();
@@ -174,28 +144,4 @@ Widget infoCard(String angka, String label) {
   );
 }
 
-Widget navButton({
-  required IconData icon,
-  required String label,
-  required VoidCallback onPressed,
-}) {
-  return Expanded(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 20),
-            const SizedBox(height: 4),
-            Text(label, style: const TextStyle(fontSize: 12)),
-          ],
-        ),
-      ),
-    ),
-  );
-}
+

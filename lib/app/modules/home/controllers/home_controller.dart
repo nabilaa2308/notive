@@ -1,18 +1,24 @@
 import 'package:get/get.dart';
+import 'package:notive/app/modules/main/controllers/main_controller.dart';
 import 'package:notive/app/modules/subject/controllers/subject_controller.dart';
-import 'package:notive/app/routes/app_pages.dart';
 
 class HomeController extends GetxController {
-  
-  void home(){
-    Get.offNamed(Routes.HOME);
+
+  void home() {
+    Get.find<MainController>().switchToHome();
   }
-  void subject(){
-    Get.offNamed(Routes.SUBJECT);
+
+  void subject() {
+    Get.find<MainController>().switchToSubject();
+  }
+
+  void calendar() {
+    Get.find<MainController>().switchToCalendar();
+  }
+
+  void profile() {
+    Get.find<MainController>().switchToProfile();
   }
 
   final SubjectController subjectController = Get.find();
-
-
-  // List ListSubject = [].obs;
 }
